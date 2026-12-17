@@ -3,770 +3,235 @@
 <head>
   <meta charset="UTF-8" />
   <meta name="viewport" content="width=device-width, initial-scale=1.0" />
-  <title>ربات خودکار ساخت و تحویل APK</title>
+  <title>صفحه اصلی سایت</title>
   <style>
-    * { box-sizing: border-box; font-family: Tahoma, Arial, sans-serif; }
-    body {
+    * {
+      box-sizing: border-box;
       margin: 0;
-      padding: 16px;
-      background: #080a0f;
-      color: #f3f4f6;
+      padding: 0;
+      font-family: Tahoma, "Vazirmatn", sans-serif;
+    }
+
+    body {
       min-height: 100vh;
-    }
-    .box {
-      max-width: 720px;
-      margin: 0 auto;
-      background: #121622;
-      border: 2px solid #f59e0b;
-      border-radius: 16px;
+      background: #0b0e14;
+      color: #f3f4f6;
+      display: flex;
+      align-items: center;
+      justify-content: center;
       padding: 20px;
-      box-shadow: 0 0 26px rgba(245, 158, 11, 0.15);
     }
-    h1 {
-      margin: 0 0 6px;
-      font-size: 19px;
-      color: #fbbf24;
-      text-align: center;
-    }
-    .sub {
-      text-align: center;
-      font-size: 12px;
-      color: #9ca3af;
-      margin-bottom: 16px;
-      line-height: 1.7;
-    }
-    label {
-      display: block;
-      margin: 12px 0 6px;
-      font-size: 13px;
-      color: #fbbf24;
-    }
-    input {
+
+    .card {
       width: 100%;
-      padding: 11px 12px;
-      border-radius: 10px;
-      border: 1px solid #2a3346;
-      background: #080a0f;
+      max-width: 680px;
+      background: #121722;
+      border-radius: 18px;
+      padding: 28px;
+      border: 2px solid transparent;
+      background-clip: padding-box;
+      position: relative;
+      box-shadow: 0 12px 35px rgba(0, 0, 0, 0.55);
+    }
+
+    .card::before {
+      content: "";
+      position: absolute;
+      inset: -2px;
+      border-radius: 20px;
+      background: linear-gradient(135deg, #f59e0b, #ef4444, #3b82f6, #10b981);
+      z-index: -1;
+    }
+
+    header {
+      display: flex;
+      align-items: center;
+      justify-content: space-between;
+      gap: 12px;
+      margin-bottom: 20px;
+      flex-wrap: wrap;
+    }
+
+    h1 {
+      font-size: 1.45rem;
+      color: #fbbf24;
+    }
+
+    .badge {
+      background: rgba(251, 191, 36, 0.14);
+      color: #fcd34d;
+      border: 1px solid rgba(251, 191, 36, 0.35);
+      padding: 6px 12px;
+      border-radius: 999px;
+      font-size: 0.85rem;
+    }
+
+    p.desc {
+      line-height: 1.8;
+      color: #cbd5e1;
+      margin-bottom: 22px;
+      font-size: 0.98rem;
+    }
+
+    .form-group {
+      display: flex;
+      gap: 10px;
+      margin-bottom: 18px;
+      flex-wrap: wrap;
+    }
+
+    input[type="text"] {
+      flex: 1;
+      min-width: 210px;
+      padding: 12px 14px;
+      border-radius: 12px;
+      border: 1px solid #2d3748;
+      background: #0b0e14;
       color: #fff;
-      font-size: 13px;
+      font-size: 0.95rem;
       outline: none;
     }
-    input:focus { border-color: #f59e0b; }
-    .ltr { direction: ltr; text-align: left; }
+
+    input[type="text"]:focus {
+      border-color: #fbbf24;
+    }
+
     button {
-      width: 100%;
-      margin-top: 14px;
-      padding: 13px;
-      border: none;
-      border-radius: 10px;
-      background: linear-gradient(90deg, #f59e0b, #d97706);
-      color: #080a0f;
-      font-weight: bold;
-      font-size: 14px;
-      cursor: pointer;
-    }
-    button:disabled { opacity: 0.6; cursor: not-allowed; }
-    .out {
-      margin-top: 16px;
-      padding: 14px;
+      padding: 12px 18px;
       border-radius: 12px;
-      background: #080a0f;
-      border: 1px solid #242d40;
-      font-size: 13px;
-      line-height: 1.9;
-      display: none;
-    }
-    .bot-tag {
-      display: inline-block;
-      background: #1e293b;
-      color: #fbbf24;
-      padding: 2px 8px;
-      border-radius: 6px;
-      font-size: 11px;
-      margin-left: 6px;
-    }
-    .dl-btn {
-      display: inline-block;
-      margin-top: 10px;
-      padding: 10px 16px;
-      border-radius: 10px;
-      background: #16a34a;
-      color: #fff;
-      text-decoration: none;
+      border: none;
+      background: linear-gradient(135deg, #f59e0b, #d97706);
+      color: #0b0e14;
       font-weight: bold;
+      font-size: 0.95rem;
+      cursor: pointer;
+      transition: transform 0.15s ease, opacity 0.15s ease;
+    }
+
+    button:hover {
+      opacity: 0.92;
+      transform: translateY(-1px);
+    }
+
+    .items {
+      list-style: none;
+      display: flex;
+      flex-direction: column;
+      gap: 10px;
+      margin-top: 10px;
+    }
+
+    .item {
+      background: #0d121b;
+      border: 1px solid #1f2937;
+      padding: 12px 14px;
+      border-radius: 12px;
+      display: flex;
+      align-items: center;
+      justify-content: space-between;
+      gap: 10px;
+    }
+
+    .item span {
+      word-break: break-word;
+      font-size: 0.95rem;
+    }
+
+    .del-btn {
+      background: rgba(239, 68, 68, 0.16);
+      color: #fca5a5;
+      border: 1px solid rgba(239, 68, 68, 0.35);
+      padding: 6px 12px;
+      border-radius: 8px;
+      font-size: 0.82rem;
+    }
+
+    footer {
+      margin-top: 24px;
+      padding-top: 14px;
+      border-top: 1px solid #1e293b;
+      font-size: 0.85rem;
+      color: #94a3b8;
+      text-align: center;
     }
   </style>
 </head>
 <body>
-  <div class="box">
-    <h1>🤖 ربات خودکار پردازش کد و تحویل APK</h1>
-    <div class="sub">
-      لینک مخزن را بده؛ ربات‌های داخلی مخزن را بررسی، پایپ‌لاین ساخت را آماده و خروجی APK را همین‌جا تحویل می‌دهند (بدون باز کردن صفحه جدید).
+  <div class="card">
+    <header>
+      <h1 id="siteTitle">وب‌سایت من</h1>
+      <span class="badge">آماده انتشار</span>
+    </header>
+
+    <p class="desc">
+      این یک قالب آماده، سبک و راست‌چین است. می‌توانید عنوان، متن و بخش‌های مختلف آن را مستقیماً داخل همین فایل تغییر دهید و روی مخزن یا هاست خود منتشر کنید.
+    </p>
+
+    <div class="form-group">
+      <input type="text" id="noteInput" placeholder="یک یادداشت یا مورد جدید بنویسید..." />
+      <button type="button" id="addBtn">افزودن</button>
     </div>
 
-    <label>لینک مخزن (Repository URL)</label>
-    <input id="repoUrl" class="ltr" placeholder="https://github.com/username/repo" />
+    <ul class="items" id="noteList"></ul>
 
-    <label>توکن دسترسی مخزن (برای اعمال خودکار تغییرات و خواندن وضعیت بیلد)</label>
-    <input id="token" class="ltr" type="password" placeholder="ghp_xxxxxxxxxxxx" />
-
-    <button id="goBtn">اجرای ربات‌ها و دریافت APK 🚀</button>
-
-    <div id="outBox" class="out"></div>
+    <footer>
+      ساخته‌شده با HTML، CSS و JavaScript خالص — بدون نیاز به ابزار اضافه
+    </footer>
   </div>
 
   <script>
-    const goBtn = document.getElementById('goBtn');
-    const outBox = document.getElementById('outBox');
+    const input = document.getElementById("noteInput");
+    const addBtn = document.getElementById("addBtn");
+    const list = document.getElementById("noteList");
+    const STORAGE_KEY = "site_notes_v1";
 
-    function logBot(botName, msg) {
-      outBox.innerHTML += `<div><span class="bot-tag">${botName}</span> ${msg}</div>`;
+    let notes = JSON.parse(localStorage.getItem(STORAGE_KEY) || "[]");
+
+    function saveNotes() {
+      localStorage.setItem(STORAGE_KEY, JSON.stringify(notes));
     }
 
-    // ربات ۱: تحلیل آدرس و ساختار مخزن
-    const ScannerBot = {
-      parseUrl(url) {
-        const clean = url.trim().replace(/\.git$/, '').replace(/\/+$/, '');
-        const match = clean.match(/github\.com\/([^/]+)\/([^/]+)/i);
-        if (!match) return null;
-        return { owner: match[1], repo: match[2] };
-      },
-      async inspectRepo(owner, repo, token) {
-        logBot('ربات تحلیل‌گر', `در حال بررسی مخزن <b>${owner}/${repo}</b>...`);
-        const res = await fetch(`https://api.github.com/repos/${owner}/${repo}`, {
-          headers: {
-            'Accept': 'application/vnd.github+json',
-            ...(token ? { 'Authorization': `Bearer ${token}` } : {})
-          }
+    function renderNotes() {
+      list.innerHTML = "";
+      notes.forEach((text, index) => {
+        const li = document.createElement("li");
+        li.className = "item";
+
+        const span = document.createElement("span");
+        span.textContent = text;
+
+        const delBtn = document.createElement("button");
+        delBtn.className = "del-btn";
+        delBtn.type = "button";
+        delBtn.textContent = "حذف";
+        delBtn.addEventListener("click", () => {
+          notes.splice(index, 1);
+          saveNotes();
+          renderNotes();
         });
-        const data = await res.json().catch(() => ({}));
-        if (!res.ok) throw new Error(data.message || `خطا در خواندن مخزن (${res.status})`);
-        return {
-          defaultBranch: data.default_branch || 'main',
-          appName: repo.replace(/[^a-zA-Z0-9_-]/g, '') || 'AutoApp'
-        };
-      }
-    };
 
-    // ربات ۲: آماده‌سازی فایل ساخت خودکار و ارسال به مخزن
-    const BuilderBot = {
-      buildWorkflow(appName) {
-        return `name: Bot Auto APK
+        li.appendChild(span);
+        li.appendChild(delBtn);
+        list.appendChild(li);
+      });
+    }
 
-on:
-  push:
-    branches: [ "**" ]
-  workflow_dispatch:
+    function addNote() {
+      const value = input.value.trim();
+      if (!value) return;
+      notes.unshift(value);
+      saveNotes();
+      renderNotes();
+      input.value = "";
+      input.focus();
+    }
 
-permissions:
-  contents: write
-  actions: read
-
-jobs:
-  build:
-    runs-on: ubuntu-latest
-    steps:
-      - uses: actions/checkout@v4
-      - uses: actions/setup-java@v4
-        with:
-          distribution: 'temurin'
-          java-version: '17'
-      - uses: android-actions/setup-android@v3
-      - name: Auto fix & build APK
-        shell: bash
-        run: |
-          set -e
-          if [ -f "gradlew" ] || [ -f "app/build.gradle" ] || [ -f "app/build.gradle.kts" ]; then
-            if [ ! -f "gradlew" ]; then
-              gradle wrapper --gradle-version 8.4 --distribution-type all || true
-            fi
-            chmod +x gradlew || true
-            ./gradlew assembleDebug --stacktrace
-          else
-            mkdir -p bot_apk_proj/app/src/main/java/com/bot/apk bot_apk_proj/app/src/main/assets
-            if [ -f "index.html" ]; then
-              cp index.html bot_apk_proj/app/src/main/assets/index.html
-            else
-              echo "<!doctype html><html><body><h3>${appName}</h3></body></html>" > bot_apk_proj/app/src/main/assets/index.html
-            fi
-            cat << 'EOF' > bot_apk_proj/settings.gradle
-            rootProject.name = "${appName}"
-            include ':app'
-            EOF
-            cat << 'EOF' > bot_apk_proj/build.gradle
-            buildscript {
-              repositories { google(); mavenCentral() }
-              dependencies { classpath 'com.android.tools.build:gradle:8.2.2' }
-            }
-            allprojects {
-              repositories { google(); mavenCentral() }
-            }
-            EOF
-            cat << 'EOF' > bot_apk_proj/app/build.gradle
-            plugins { id 'com.android.application' }
-            android {
-              namespace 'com.bot.apk'
-              compileSdk 34
-              defaultConfig {
-                applicationId "com.bot.apk"
-                minSdk 21
-                targetSdk 34
-                versionCode 1
-                versionName "1.0"
-              }
-              buildTypes {
-                debug { minifyEnabled false }
-              }
-            }
-            dependencies {
-              implementation 'androidx.appcompat:appcompat:1.6.1'
-            }
-            EOF
-            cat << 'EOF' > bot_apk_proj/app/src/main/AndroidManifest.xml
-            <manifest xmlns:android="http://schemas.android.com/apk/res/android">
-              <uses-permission android:name="android.permission.INTERNET" />
-              <application android:label="${appName}" android:usesCleartextTraffic="true" android:theme="@style/Theme.AppCompat.Light.NoActionBar">
-                <activity android:name=".MainActivity" android:exported="true">
-                  <intent-filter>
-                    <action android:name="android.intent.action.MAIN" />
-                    <category android:name="android.intent.category.LAUNCHER" />
-                  </intent-filter>
-                </activity>
-              </application>
-            </manifest>
-            EOF
-            cat << 'EOF' > bot_apk_proj/app/src/main/java/com/bot/apk/MainActivity.java
-            package com.bot.apk;
-            import android.os.Bundle;
-            import android.webkit.WebSettings;
-            import android.webkit.WebView;
-            import android.webkit.WebViewClient;
-            import androidx.appcompat.app.AppCompatActivity;
-            public class MainActivity extends AppCompatActivity {
-              @Override
-              protected void onCreate(Bundle savedInstanceState) {
-                super.onCreate(savedInstanceState);
-                WebView webView = new WebView(this);
-                WebSettings s = webView.getSettings();
-                s.setJavaScriptEnabled(true);
-                s.setDomStorageEnabled(true);
-                webView.setWebViewClient(new WebViewClient());
-                webView.loadUrl("file:///android_asset/index.html");
-                setContentView(webView);
-              }
-            }
-            EOF
-            gradle wrapper --gradle-version 8.4 -p bot_apk_proj || true
-            cd bot_apk_proj
-            chmod +x gradlew || true
-            ./gradlew assembleDebug --stacktrace
-          fi
-      - name: Collect APKs
-        shell: bash
-        run: |
-          mkdir -p out_apk
-          find . -name "*.apk" -not -path "./out_apk/*" -exec cp {} out_apk/ \;
-      - name: Upload APK Artifact
-        uses: actions/upload-artifact@v4
-        if: always()
-        with:
-          name: app-apk
-          path: out_apk/*.apk
-`;
-      },
-      async deployAndTrigger(owner, repo, branch, appName, token) {
-        logBot('ربات سازنده', 'در حال آماده‌سازی و ثبت پایپ‌لاین خودکار روی مخزن...');
-        const path = '.github/workflows/bot-apk.yml';
-        const apiUrl = `https://api.github.com/repos/${owner}/${repo}/contents/${path}`;
-
-        let sha;
-        const check = await fetch(apiUrl, {
-          headers: { Authorization: `Bearer ${token}`, Accept: 'application/vnd.github+json' }
-        });
-        if (check.ok) {
-          const existing = await check.json();
-          sha = existing.sha;
-        }
-
-        const content = btoa(unescape(encodeURIComponent(this.buildWorkflow(appName))));
-        const putRes = await fetch(apiUrl, {
-          method: 'PUT',
-          headers: {
-            Authorization: `Bearer ${token}`,
-            Accept: 'application/vnd.github+json',
-            'Content-Type': 'application/json'
-          },
-          body: JSON.stringify({
-            message: 'Deploy bot APK workflow',
-            content,
-            ...(sha ? { sha } : {})
-          })
-        });
-        const putData = await putRes.json().catch(() => ({}));
-        if (!putRes.ok) throw new Error(putData.message || 'خطا در ثبت فایل ساخت');
-
-        await fetch(
-          `https://api.github.com/repos/${owner}/${repo}/actions/workflows/bot-apk.yml/dispatches`,
-          {
-            method: 'POST',
-            headers: {
-              Authorization: `Bearer ${token}`,
-              Accept: 'application/vnd.github+json',
-              'Content-Type': 'application/json'
-            },
-            body: JSON.stringify({ ref: branch })
-          }
-        ).catch(() => {});
-      }
-    };
-
-    // ربات ۳: پایش وضعیت بیلد و استخراج لینک خروجی APK
-    const DeliveryBot = {
-      async waitAndGetApk(owner, repo, token) {
-        logBot('ربات تحویل‌دهنده', 'منتظر اتمام ساخت فایل APK و دریافت خروجی...');
-        for (let i = 0; i < 30; i++) {
-          await new Promise(r => setTimeout(r, 10000));
-          const res = await fetch(`https://api.github.com/repos/${owner}/${repo}/actions/runs?per_page=1`, {
-            headers: { Authorization: `Bearer ${token}`, Accept: 'application/vnd.github+json' }
-          });
-          const data = await res.json().catch(() => ({}));
-          const run = data.workflow_runs && data.workflow_runs[0];
-          if (!run) continue;
-
-          if (run.status === 'completed') {
-            const artRes = await fetch(run.artifacts_url, {
-              headers: { Authorization: `Bearer ${token}`, Accept: 'application/vnd.github+json' }
-            });
-            const artData = await artRes.json().catch(() => ({}));
-            const artifact = (artData.artifacts || []).find(a => !a.expired);
-            if (artifact) {
-              return { ready: true, name: artifact.name, url: `${run.html_url}#artifacts` };
-            }
-            return { ready: false, reason: 'ساخت به پایان رسید اما فایل APK خروجی پیدا نشد.' };
-          }
-        }
-        return { ready: false, reason: 'زمان انتظار تمام شد؛ بیلد هنوز در حال اجراست.' };
-      }
-    };
-
-    goBtn.addEventListener('click', async () => {
-      const parsed = ScannerBot.parseUrl(document.getElementById('repoUrl').value);
-      const token = document.getElementById('token').value.trim();
-
-      outBox.style.display = 'block';
-      outBox.innerHTML = '';
-
-      if (!parsed || !token) {
-        logBot('ربات کنترل', '❌ لطفاً لینک مخزن و توکن دسترسی را وارد کن.');
-        return;
-      }
-
-      goBtn.disabled = true;
-      try {
-        const info = await ScannerBot.inspectRepo(parsed.owner, parsed.repo, token);
-        await BuilderBot.deployAndTrigger(parsed.owner, parsed.repo, info.defaultBranch, info.appName, token);
-        const result = await DeliveryBot.waitAndGetApk(parsed.owner, parsed.repo, token);
-
-        if (result.ready) {
-          outBox.innerHTML += `
-            <br>✅ فایل APK آماده شد: <b>${result.name}</b><br>
-            <a class="dl-btn" href="${result.url}" target="_blank">دریافت فایل APK</a>
-          `;
-        } else {
-          logBot('ربات تحویل‌دهنده', `⚠️ ${result.reason}`);
-        }
-      } catch (err) {
-        logBot('ربات کنترل', `❌ خطا: ${err.message}`);
-      } finally {
-        goBtn.disabled = false;
-      }
+    addBtn.addEventListener("click", addNote);
+    input.addEventListener("keydown", (e) => {
+      if (e.key === "Enter") addNote();
     });
-  </script>
-</body>
-</html>
-<!DOCTYPE html>
-<html lang="fa" dir="rtl">
-<head>
-  <meta charset="UTF-8" />
-  <meta name="viewport" content="width=device-width, initial-scale=1.0" />
-  <title>ربات خودکار ساخت و تحویل APK</title>
-  <style>
-    * { box-sizing: border-box; font-family: Tahoma, Arial, sans-serif; }
-    body {
-      margin: 0;
-      padding: 16px;
-      background: #080a0f;
-      color: #f3f4f6;
-      min-height: 100vh;
-    }
-    .box {
-      max-width: 720px;
-      margin: 0 auto;
-      background: #121622;
-      border: 2px solid #f59e0b;
-      border-radius: 16px;
-      padding: 20px;
-      box-shadow: 0 0 26px rgba(245, 158, 11, 0.15);
-    }
-    h1 {
-      margin: 0 0 6px;
-      font-size: 19px;
-      color: #fbbf24;
-      text-align: center;
-    }
-    .sub {
-      text-align: center;
-      font-size: 12px;
-      color: #9ca3af;
-      margin-bottom: 16px;
-      line-height: 1.7;
-    }
-    label {
-      display: block;
-      margin: 12px 0 6px;
-      font-size: 13px;
-      color: #fbbf24;
-    }
-    input {
-      width: 100%;
-      padding: 11px 12px;
-      border-radius: 10px;
-      border: 1px solid #2a3346;
-      background: #080a0f;
-      color: #fff;
-      font-size: 13px;
-      outline: none;
-    }
-    input:focus { border-color: #f59e0b; }
-    .ltr { direction: ltr; text-align: left; }
-    button {
-      width: 100%;
-      margin-top: 14px;
-      padding: 13px;
-      border: none;
-      border-radius: 10px;
-      background: linear-gradient(90deg, #f59e0b, #d97706);
-      color: #080a0f;
-      font-weight: bold;
-      font-size: 14px;
-      cursor: pointer;
-    }
-    button:disabled { opacity: 0.6; cursor: not-allowed; }
-    .out {
-      margin-top: 16px;
-      padding: 14px;
-      border-radius: 12px;
-      background: #080a0f;
-      border: 1px solid #242d40;
-      font-size: 13px;
-      line-height: 1.9;
-      display: none;
-    }
-    .bot-tag {
-      display: inline-block;
-      background: #1e293b;
-      color: #fbbf24;
-      padding: 2px 8px;
-      border-radius: 6px;
-      font-size: 11px;
-      margin-left: 6px;
-    }
-    .dl-btn {
-      display: inline-block;
-      margin-top: 10px;
-      padding: 10px 16px;
-      border-radius: 10px;
-      background: #16a34a;
-      color: #fff;
-      text-decoration: none;
-      font-weight: bold;
-    }
-  </style>
-</head>
-<body>
-  <div class="box">
-    <h1>🤖 ربات خودکار پردازش کد و تحویل APK</h1>
-    <div class="sub">
-      لینک مخزن را بده؛ ربات‌های داخلی مخزن را بررسی، پایپ‌لاین ساخت را آماده و خروجی APK را همین‌جا تحویل می‌دهند (بدون باز کردن صفحه جدید).
-    </div>
 
-    <label>لینک مخزن (Repository URL)</label>
-    <input id="repoUrl" class="ltr" placeholder="https://github.com/username/repo" />
-
-    <label>توکن دسترسی مخزن (برای اعمال خودکار تغییرات و خواندن وضعیت بیلد)</label>
-    <input id="token" class="ltr" type="password" placeholder="ghp_xxxxxxxxxxxx" />
-
-    <button id="goBtn">اجرای ربات‌ها و دریافت APK 🚀</button>
-
-    <div id="outBox" class="out"></div>
-  </div>
-
-  <script>
-    const goBtn = document.getElementById('goBtn');
-    const outBox = document.getElementById('outBox');
-
-    function logBot(botName, msg) {
-      outBox.innerHTML += `<div><span class="bot-tag">${botName}</span> ${msg}</div>`;
-    }
-
-    // ربات ۱: تحلیل آدرس و ساختار مخزن
-    const ScannerBot = {
-      parseUrl(url) {
-        const clean = url.trim().replace(/\.git$/, '').replace(/\/+$/, '');
-        const match = clean.match(/github\.com\/([^/]+)\/([^/]+)/i);
-        if (!match) return null;
-        return { owner: match[1], repo: match[2] };
-      },
-      async inspectRepo(owner, repo, token) {
-        logBot('ربات تحلیل‌گر', `در حال بررسی مخزن <b>${owner}/${repo}</b>...`);
-        const res = await fetch(`https://api.github.com/repos/${owner}/${repo}`, {
-          headers: {
-            'Accept': 'application/vnd.github+json',
-            ...(token ? { 'Authorization': `Bearer ${token}` } : {})
-          }
-        });
-        const data = await res.json().catch(() => ({}));
-        if (!res.ok) throw new Error(data.message || `خطا در خواندن مخزن (${res.status})`);
-        return {
-          defaultBranch: data.default_branch || 'main',
-          appName: repo.replace(/[^a-zA-Z0-9_-]/g, '') || 'AutoApp'
-        };
-      }
-    };
-
-    // ربات ۲: آماده‌سازی فایل ساخت خودکار و ارسال به مخزن
-    const BuilderBot = {
-      buildWorkflow(appName) {
-        return `name: Bot Auto APK
-
-on:
-  push:
-    branches: [ "**" ]
-  workflow_dispatch:
-
-permissions:
-  contents: write
-  actions: read
-
-jobs:
-  build:
-    runs-on: ubuntu-latest
-    steps:
-      - uses: actions/checkout@v4
-      - uses: actions/setup-java@v4
-        with:
-          distribution: 'temurin'
-          java-version: '17'
-      - uses: android-actions/setup-android@v3
-      - name: Auto fix & build APK
-        shell: bash
-        run: |
-          set -e
-          if [ -f "gradlew" ] || [ -f "app/build.gradle" ] || [ -f "app/build.gradle.kts" ]; then
-            if [ ! -f "gradlew" ]; then
-              gradle wrapper --gradle-version 8.4 --distribution-type all || true
-            fi
-            chmod +x gradlew || true
-            ./gradlew assembleDebug --stacktrace
-          else
-            mkdir -p bot_apk_proj/app/src/main/java/com/bot/apk bot_apk_proj/app/src/main/assets
-            if [ -f "index.html" ]; then
-              cp index.html bot_apk_proj/app/src/main/assets/index.html
-            else
-              echo "<!doctype html><html><body><h3>${appName}</h3></body></html>" > bot_apk_proj/app/src/main/assets/index.html
-            fi
-            cat << 'EOF' > bot_apk_proj/settings.gradle
-            rootProject.name = "${appName}"
-            include ':app'
-            EOF
-            cat << 'EOF' > bot_apk_proj/build.gradle
-            buildscript {
-              repositories { google(); mavenCentral() }
-              dependencies { classpath 'com.android.tools.build:gradle:8.2.2' }
-            }
-            allprojects {
-              repositories { google(); mavenCentral() }
-            }
-            EOF
-            cat << 'EOF' > bot_apk_proj/app/build.gradle
-            plugins { id 'com.android.application' }
-            android {
-              namespace 'com.bot.apk'
-              compileSdk 34
-              defaultConfig {
-                applicationId "com.bot.apk"
-                minSdk 21
-                targetSdk 34
-                versionCode 1
-                versionName "1.0"
-              }
-              buildTypes {
-                debug { minifyEnabled false }
-              }
-            }
-            dependencies {
-              implementation 'androidx.appcompat:appcompat:1.6.1'
-            }
-            EOF
-            cat << 'EOF' > bot_apk_proj/app/src/main/AndroidManifest.xml
-            <manifest xmlns:android="http://schemas.android.com/apk/res/android">
-              <uses-permission android:name="android.permission.INTERNET" />
-              <application android:label="${appName}" android:usesCleartextTraffic="true" android:theme="@style/Theme.AppCompat.Light.NoActionBar">
-                <activity android:name=".MainActivity" android:exported="true">
-                  <intent-filter>
-                    <action android:name="android.intent.action.MAIN" />
-                    <category android:name="android.intent.category.LAUNCHER" />
-                  </intent-filter>
-                </activity>
-              </application>
-            </manifest>
-            EOF
-            cat << 'EOF' > bot_apk_proj/app/src/main/java/com/bot/apk/MainActivity.java
-            package com.bot.apk;
-            import android.os.Bundle;
-            import android.webkit.WebSettings;
-            import android.webkit.WebView;
-            import android.webkit.WebViewClient;
-            import androidx.appcompat.app.AppCompatActivity;
-            public class MainActivity extends AppCompatActivity {
-              @Override
-              protected void onCreate(Bundle savedInstanceState) {
-                super.onCreate(savedInstanceState);
-                WebView webView = new WebView(this);
-                WebSettings s = webView.getSettings();
-                s.setJavaScriptEnabled(true);
-                s.setDomStorageEnabled(true);
-                webView.setWebViewClient(new WebViewClient());
-                webView.loadUrl("file:///android_asset/index.html");
-                setContentView(webView);
-              }
-            }
-            EOF
-            gradle wrapper --gradle-version 8.4 -p bot_apk_proj || true
-            cd bot_apk_proj
-            chmod +x gradlew || true
-            ./gradlew assembleDebug --stacktrace
-          fi
-      - name: Collect APKs
-        shell: bash
-        run: |
-          mkdir -p out_apk
-          find . -name "*.apk" -not -path "./out_apk/*" -exec cp {} out_apk/ \;
-      - name: Upload APK Artifact
-        uses: actions/upload-artifact@v4
-        if: always()
-        with:
-          name: app-apk
-          path: out_apk/*.apk
-`;
-      },
-      async deployAndTrigger(owner, repo, branch, appName, token) {
-        logBot('ربات سازنده', 'در حال آماده‌سازی و ثبت پایپ‌لاین خودکار روی مخزن...');
-        const path = '.github/workflows/bot-apk.yml';
-        const apiUrl = `https://api.github.com/repos/${owner}/${repo}/contents/${path}`;
-
-        let sha;
-        const check = await fetch(apiUrl, {
-          headers: { Authorization: `Bearer ${token}`, Accept: 'application/vnd.github+json' }
-        });
-        if (check.ok) {
-          const existing = await check.json();
-          sha = existing.sha;
-        }
-
-        const content = btoa(unescape(encodeURIComponent(this.buildWorkflow(appName))));
-        const putRes = await fetch(apiUrl, {
-          method: 'PUT',
-          headers: {
-            Authorization: `Bearer ${token}`,
-            Accept: 'application/vnd.github+json',
-            'Content-Type': 'application/json'
-          },
-          body: JSON.stringify({
-            message: 'Deploy bot APK workflow',
-            content,
-            ...(sha ? { sha } : {})
-          })
-        });
-        const putData = await putRes.json().catch(() => ({}));
-        if (!putRes.ok) throw new Error(putData.message || 'خطا در ثبت فایل ساخت');
-
-        await fetch(
-          `https://api.github.com/repos/${owner}/${repo}/actions/workflows/bot-apk.yml/dispatches`,
-          {
-            method: 'POST',
-            headers: {
-              Authorization: `Bearer ${token}`,
-              Accept: 'application/vnd.github+json',
-              'Content-Type': 'application/json'
-            },
-            body: JSON.stringify({ ref: branch })
-          }
-        ).catch(() => {});
-      }
-    };
-
-    // ربات ۳: پایش وضعیت بیلد و استخراج لینک خروجی APK
-    const DeliveryBot = {
-      async waitAndGetApk(owner, repo, token) {
-        logBot('ربات تحویل‌دهنده', 'منتظر اتمام ساخت فایل APK و دریافت خروجی...');
-        for (let i = 0; i < 30; i++) {
-          await new Promise(r => setTimeout(r, 10000));
-          const res = await fetch(`https://api.github.com/repos/${owner}/${repo}/actions/runs?per_page=1`, {
-            headers: { Authorization: `Bearer ${token}`, Accept: 'application/vnd.github+json' }
-          });
-          const data = await res.json().catch(() => ({}));
-          const run = data.workflow_runs && data.workflow_runs[0];
-          if (!run) continue;
-
-          if (run.status === 'completed') {
-            const artRes = await fetch(run.artifacts_url, {
-              headers: { Authorization: `Bearer ${token}`, Accept: 'application/vnd.github+json' }
-            });
-            const artData = await artRes.json().catch(() => ({}));
-            const artifact = (artData.artifacts || []).find(a => !a.expired);
-            if (artifact) {
-              return { ready: true, name: artifact.name, url: `${run.html_url}#artifacts` };
-            }
-            return { ready: false, reason: 'ساخت به پایان رسید اما فایل APK خروجی پیدا نشد.' };
-          }
-        }
-        return { ready: false, reason: 'زمان انتظار تمام شد؛ بیلد هنوز در حال اجراست.' };
-      }
-    };
-
-    goBtn.addEventListener('click', async () => {
-      const parsed = ScannerBot.parseUrl(document.getElementById('repoUrl').value);
-      const token = document.getElementById('token').value.trim();
-
-      outBox.style.display = 'block';
-      outBox.innerHTML = '';
-
-      if (!parsed || !token) {
-        logBot('ربات کنترل', '❌ لطفاً لینک مخزن و توکن دسترسی را وارد کن.');
-        return;
-      }
-
-      goBtn.disabled = true;
-      try {
-        const info = await ScannerBot.inspectRepo(parsed.owner, parsed.repo, token);
-        await BuilderBot.deployAndTrigger(parsed.owner, parsed.repo, info.defaultBranch, info.appName, token);
-        const result = await DeliveryBot.waitAndGetApk(parsed.owner, parsed.repo, token);
-
-        if (result.ready) {
-          outBox.innerHTML += `
-            <br>✅ فایل APK آماده شد: <b>${result.name}</b><br>
-            <a class="dl-btn" href="${result.url}" target="_blank">دریافت فایل APK</a>
-          `;
-        } else {
-          logBot('ربات تحویل‌دهنده', `⚠️ ${result.reason}`);
-        }
-      } catch (err) {
-        logBot('ربات کنترل', `❌ خطا: ${err.message}`);
-      } finally {
-        goBtn.disabled = false;
-      }
-    });
+    renderNotes();
   </script>
 </body>
 </html>
