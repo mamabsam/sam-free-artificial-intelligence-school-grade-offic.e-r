@@ -3,259 +3,406 @@
 <head>
   <meta charset="UTF-8" />
   <meta name="viewport" content="width=device-width, initial-scale=1.0" />
-  <title>ساخت سریع بیلد از لینک گیت‌هاب</title>
+  <title>سازنده خودکار APK از لینک گیت‌هاب</title>
   <style>
     * { box-sizing: border-box; font-family: Tahoma, Arial, sans-serif; }
     body {
       margin: 0;
       padding: 16px;
-      background: #0b0d12;
+      background: #090b10;
       color: #f3f4f6;
       min-height: 100vh;
     }
     .box {
-      max-width: 720px;
+      max-width: 740px;
       margin: 0 auto;
-      background: #141821;
-      border: 2px solid #eab308;
+      background: #121622;
+      border: 2px solid #f59e0b;
       border-radius: 16px;
       padding: 20px;
-      box-shadow: 0 0 25px rgba(234, 179, 8, 0.14);
+      box-shadow: 0 0 28px rgba(245, 158, 11, 0.16);
     }
     h1 {
       margin: 0 0 6px;
       font-size: 20px;
-      color: #facc15;
+      color: #fbbf24;
       text-align: center;
     }
-    p.sub {
-      margin: 0 0 18px;
+    .sub {
+      text-align: center;
       font-size: 13px;
       color: #9ca3af;
-      text-align: center;
+      margin-bottom: 18px;
+      line-height: 1.7;
     }
     label {
       display: block;
       margin: 12px 0 6px;
       font-size: 13px;
-      color: #facc15;
+      color: #fbbf24;
     }
     input {
       width: 100%;
       padding: 11px 12px;
       border-radius: 10px;
-      border: 1px solid #374151;
-      background: #0b0d12;
+      border: 1px solid #2d3748;
+      background: #090b10;
       color: #fff;
       font-size: 13px;
       outline: none;
     }
-    input:focus { border-color: #facc15; }
+    input:focus { border-color: #f59e0b; }
     .ltr { direction: ltr; text-align: left; }
-    .btn {
+    button {
       width: 100%;
       margin-top: 14px;
-      padding: 12px;
+      padding: 13px;
       border: none;
       border-radius: 10px;
-      background: linear-gradient(90deg, #facc15, #ca8a04);
-      color: #0b0d12;
+      background: linear-gradient(90deg, #f59e0b, #d97706);
+      color: #090b10;
       font-weight: bold;
       font-size: 14px;
       cursor: pointer;
     }
-    .btn-secondary {
-      background: #1f2937;
-      color: #facc15;
-      border: 1px solid #eab308;
-      margin-top: 10px;
-    }
-    .card {
+    button:disabled { opacity: 0.6; cursor: not-allowed; }
+    .log {
       margin-top: 16px;
       padding: 14px;
       border-radius: 12px;
-      background: #0b0d12;
-      border: 1px solid #2d3548;
-      display: none;
-      line-height: 1.9;
+      background: #090b10;
+      border: 1px solid #273043;
       font-size: 13px;
+      line-height: 1.9;
+      display: none;
     }
-    .link-row {
-      display: flex;
-      justify-content: space-between;
-      align-items: center;
-      gap: 10px;
-      padding: 10px;
-      margin-top: 8px;
-      border-radius: 8px;
-      background: #141821;
-      border: 1px solid #262e40;
-    }
-    .link-row a {
-      color: #38bdf8;
+    .apk-btn {
+      display: inline-block;
+      margin-top: 10px;
+      padding: 10px 16px;
+      border-radius: 10px;
+      background: #16a34a;
+      color: #fff;
       text-decoration: none;
       font-weight: bold;
-      word-break: break-all;
     }
-    .badge {
-      background: #1e293b;
-      color: #facc15;
-      padding: 3px 8px;
-      border-radius: 6px;
-      font-size: 11px;
-      white-space: nowrap;
+    .warn {
+      color: #fcd34d;
+      font-size: 12px;
+      margin-top: 6px;
     }
   </style>
 </head>
 <body>
   <div class="box">
-    <h1>⚡ بیلد خودکار از روی لینک گیت‌هاب</h1>
-    <p class="sub">فقط لینک ریپازیتوری گیت‌هاب رو بده تا به سرورهای ساخت برنامه وصل بشه</p>
+    <h1>⚡ ساخت و استخراج خودکار APK از لینک گیت‌هاب</h1>
+    <div class="sub">
+      لینک ریپازیتوری را بده تا ساختار کدها بررسی شود، فایل ساخت خودکار (با رفع خطاهای رایج و پشتیبانی از پروژه اندروید و HTML) روی ریپو قرار گیرد و لینک دانلود APK آماده شود.
+    </div>
 
-    <label>لینک ریپازیتوری گیت‌هاب (GitHub Repo URL)</label>
-    <input id="repoUrl" class="ltr" placeholder="https://github.com/username/repo-name" />
+    <label>لینک ریپازیتوری گیت‌هاب (GitHub Repository URL)</label>
+    <input id="repoUrl" class="ltr" placeholder="https://github.com/username/your-repo" />
 
-    <label>توکن گیت‌هاب (اختیاری - فقط برای ساخت خودکار Workflow داخل ریپو)</label>
-    <input id="ghToken" class="ltr" type="password" placeholder="ghp_xxxxxxxxxxxx" />
+    <label>توکن گیت‌هاب (GitHub Token با دسترسی repo و workflow برای اعمال خودکار و دریافت لینک APK)</label>
+    <input id="token" class="ltr" type="password" placeholder="ghp_xxxxxxxxxxxx" />
+    <div class="warn">توجه: برای اینکه ابزار بتواند فایل‌ها را در ریپو اصلاح/اضافه کند و وضعیت بیلد و لینک دانلود APK را بخواند، وارد کردن Token ضروری است.</div>
 
-    <button id="startBtn" class="btn">شروع و اتصال به سرویس‌های بیلد 🚀</button>
-    <button id="injectWorkflowBtn" class="btn btn-secondary">فعال‌سازی بیلد خودکار GitHub Actions روی ریپو ⚙️</button>
+    <button id="runBtn">آنالیز، اصلاح ساختار و ساخت فایل APK 🚀</button>
 
-    <div id="result" class="card"></div>
+    <div id="logBox" class="log"></div>
   </div>
 
   <script>
-    const repoUrlInput = document.getElementById('repoUrl');
-    const ghTokenInput = document.getElementById('ghToken');
-    const startBtn = document.getElementById('startBtn');
-    const injectWorkflowBtn = document.getElementById('injectWorkflowBtn');
-    const resultBox = document.getElementById('result');
+    const runBtn = document.getElementById('runBtn');
+    const logBox = document.getElementById('logBox');
 
     function parseRepo(url) {
-      const clean = url.trim().replace(/\.git$/, '').replace(/\/+$/, '');
-      const match = clean.match(/github\.com\/([^/]+)\/([^/]+)/i);
+      const cleaned = url.trim().replace(/\.git$/, '').replace(/\/+$/, '');
+      const match = cleaned.match(/github\.com\/([^/]+)\/([^/]+)/i);
       if (!match) return null;
-      return {
-        owner: match[1],
-        repo: match[2],
-        htmlUrl: `https://github.com/${match[1]}/${match[2]}`
-      };
+      return { owner: match[1], repo: match[2], htmlUrl: `https://github.com/${match[1]}/${match[2]}` };
     }
 
-    startBtn.addEventListener('click', () => {
-      const info = parseRepo(repoUrlInput.value);
-      resultBox.style.display = 'block';
+    function toBase64(str) {
+      return btoa(unescape(encodeURIComponent(str)));
+    }
 
-      if (!info) {
-        resultBox.innerHTML = '❌ لینک گیت‌هاب معتبر نیست. نمونه درست: <code>https://github.com/user/repo</code>';
-        return;
-      }
+    async function ghApi(url, token, options = {}) {
+      const headers = {
+        'Accept': 'application/vnd.github+json',
+        ...(token ? { 'Authorization': `Bearer ${token}` } : {}),
+        ...(options.headers || {})
+      };
+      const res = await fetch(url, { ...options, headers });
+      const data = await res.json().catch(() => ({}));
+      if (!res.ok) throw new Error(data.message || `خطای API (${res.status})`);
+      return data;
+    }
 
-      const actionsUrl = `${info.htmlUrl}/actions`;
-      const codemagicUrl = `https://codemagic.io/apps`;
-      const appcircleUrl = `https://my.appcircle.io/build`;
+    async function upsertFile(owner, repo, token, path, content, message) {
+      const apiUrl = `https://api.github.com/repos/${owner}/${repo}/contents/${path}`;
+      let sha;
+      try {
+        const existing = await ghApi(apiUrl, token);
+        sha = existing.sha;
+      } catch (_) {}
 
-      resultBox.innerHTML = `
-        <div>✅ ریپازیتوری شناسایی شد: <b>${info.owner}/${info.repo}</b></div>
-        <div>مسیرهای واقعی ساخت و بیلد برای این ریپازیتوری:</div>
-        <div class="link-row">
-          <a href="${actionsUrl}" target="_blank">GitHub Actions (سرور ابری گیت‌هاب)</a>
-          <span class="badge">رایگان و مستقیم</span>
-        </div>
-        <div class="link-row">
-          <a href="${codemagicUrl}" target="_blank">Codemagic (ساخت اپ اندروید/فلاتر)</a>
-          <span class="badge">ابری</span>
-        </div>
-        <div class="link-row">
-          <a href="${appcircleUrl}" target="_blank">Appcircle (ساخت خودکار APK/AAB)</a>
-          <span class="badge">ابری</span>
-        </div>
-      `;
+      return ghApi(apiUrl, token, {
+        method: 'PUT',
+        headers: { 'Content-Type': 'application/json' },
+        body: JSON.stringify({
+          message,
+          content: toBase64(content),
+          ...(sha ? { sha } : {})
+        })
+      });
+    }
 
-      window.open(actionsUrl, '_blank');
-    });
+    // Workflow مقاوم‌سازی‌شده با بررسی نوع پروژه (Android Gradle یا HTML/WebView) و رفع خطاهای رایج
+    function buildResilientWorkflow(appName) {
+      return `name: Auto Build Resilient APK
 
-    const sampleWorkflow = `name: Build APK
 on:
   push:
-    branches: [ "main", "master" ]
+    branches: [ "**" ]
   workflow_dispatch:
 
+permissions:
+  contents: write
+  actions: read
+
 jobs:
-  build:
+  build-apk:
     runs-on: ubuntu-latest
     steps:
-      - uses: actions/checkout@v4
-      - uses: actions/setup-java@v4
+      - name: Checkout repository
+        uses: actions/checkout@v4
+
+      - name: Setup JDK 17
+        uses: actions/setup-java@v4
         with:
           distribution: 'temurin'
           java-version: '17'
-      - name: Grant execute permission for gradlew
-        run: chmod +x gradlew || true
-      - name: Build Debug APK
+
+      - name: Setup Android SDK
+        uses: android-actions/setup-android@v3
+
+      - name: Detect project type and prepare build
+        shell: bash
         run: |
-          if [ -f "./gradlew" ]; then
-            ./gradlew assembleDebug
+          set -e
+          if [ -f "gradlew" ] || [ -f "app/build.gradle" ] || [ -f "app/build.gradle.kts" ]; then
+            echo "PROJECT_TYPE=android" >> $GITHUB_ENV
+            if [ ! -f "gradlew" ]; then
+              gradle wrapper --gradle-version 8.4 --distribution-type all || true
+            fi
+            chmod +x gradlew || true
           else
-            echo "No Gradle wrapper found in root."
+            echo "PROJECT_TYPE=web" >> $GITHUB_ENV
+            mkdir -p web_apk_temp/app/src/main/java/com/auto/apk web_apk_temp/app/src/main/res/values web_apk_temp/app/src/main/assets
+            if [ -f "index.html" ]; then
+              cp index.html web_apk_temp/app/src/main/assets/index.html
+            else
+              echo "<html><body><h3>${appName}</h3></body></html>" > web_apk_temp/app/src/main/assets/index.html
+            fi
+            cat << 'EOF' > web_apk_temp/settings.gradle
+            rootProject.name = "${appName}"
+            include ':app'
+            EOF
+            cat << 'EOF' > web_apk_temp/build.gradle
+            buildscript {
+              repositories { google(); mavenCentral() }
+              dependencies { classpath 'com.android.tools.build:gradle:8.2.2' }
+            }
+            allprojects {
+              repositories { google(); mavenCentral() }
+            }
+            EOF
+            cat << 'EOF' > web_apk_temp/app/build.gradle
+            plugins { id 'com.android.application' }
+            android {
+              namespace 'com.auto.apk'
+              compileSdk 34
+              defaultConfig {
+                applicationId "com.auto.apk"
+                minSdk 21
+                targetSdk 34
+                versionCode 1
+                versionName "1.0"
+              }
+              buildTypes {
+                release { minifyEnabled false }
+                debug { minifyEnabled false }
+              }
+            }
+            dependencies {
+              implementation 'androidx.appcompat:appcompat:1.6.1'
+              implementation 'androidx.webkit:webkit:1.10.0'
+            }
+            EOF
+            cat << 'EOF' > web_apk_temp/app/src/main/AndroidManifest.xml
+            <manifest xmlns:android="http://schemas.android.com/apk/res/android">
+              <uses-permission android:name="android.permission.INTERNET" />
+              <application android:label="${appName}" android:usesCleartextTraffic="true" android:theme="@style/Theme.AppCompat.Light.NoActionBar">
+                <activity android:name=".MainActivity" android:exported="true">
+                  <intent-filter>
+                    <action android:name="android.intent.action.MAIN" />
+                    <category android:name="android.intent.category.LAUNCHER" />
+                  </intent-filter>
+                </activity>
+              </application>
+            </manifest>
+            EOF
+            cat << 'EOF' > web_apk_temp/app/src/main/java/com/auto/apk/MainActivity.java
+            package com.auto.apk;
+            import android.os.Bundle;
+            import android.webkit.WebSettings;
+            import android.webkit.WebView;
+            import android.webkit.WebViewClient;
+            import androidx.appcompat.app.AppCompatActivity;
+            public class MainActivity extends AppCompatActivity {
+              @Override
+              protected void onCreate(Bundle savedInstanceState) {
+                super.onCreate(savedInstanceState);
+                WebView webView = new WebView(this);
+                WebSettings settings = webView.getSettings();
+                settings.setJavaScriptEnabled(true);
+                settings.setDomStorageEnabled(true);
+                webView.setWebViewClient(new WebViewClient());
+                webView.loadUrl("file:///android_asset/index.html");
+                setContentView(webView);
+              }
+            }
+            EOF
+            gradle wrapper --gradle-version 8.4 -p web_apk_temp || true
           fi
-      - name: Upload APK
+
+      - name: Compile APK
+        shell: bash
+        run: |
+          set -e
+          if [ "$PROJECT_TYPE" = "android" ]; then
+            ./gradlew assembleDebug --stacktrace || ./gradlew assembleDebug --offline || true
+          else
+            cd web_apk_temp
+            chmod +x gradlew || true
+            ./gradlew assembleDebug --stacktrace
+          fi
+
+      - name: Collect APK files
+        shell: bash
+        run: |
+          mkdir -p dist_apk
+          find . -name "*.apk" -not -path "./dist_apk/*" -exec cp {} dist_apk/ \;
+          ls -lh dist_apk/ || true
+
+      - name: Upload APK Artifact
         uses: actions/upload-artifact@v4
         if: always()
         with:
-          name: app-debug-apk
-          path: "**/*.apk"
+          name: build-apk-output
+          path: dist_apk/*.apk
+          if-no-files-found: warn
 `;
+    }
 
-    injectWorkflowBtn.addEventListener('click', async () => {
-      const info = parseRepo(repoUrlInput.value);
-      const token = ghTokenInput.value.trim();
-      resultBox.style.display = 'block';
+    async function waitForApkArtifact(owner, repo, token, maxAttempts = 24) {
+      for (let i = 0; i < maxAttempts; i++) {
+        await new Promise(r => setTimeout(r, 10000));
+        const runsData = await ghApi(`https://api.github.com/repos/${owner}/${repo}/actions/runs?per_page=1`, token);
+        const latestRun = runsData.workflow_runs && runsData.workflow_runs[0];
+        if (!latestRun) continue;
 
-      if (!info || !token) {
-        resultBox.innerHTML = '❌ برای ساخت خودکار فایل Workflow داخل ریپو، هم لینک گیت‌هاب و هم Token لازم است.';
+        logBox.innerHTML += `<br>🔄 وضعیت بیلد: <b>${latestRun.status}</b> (${latestRun.conclusion || 'در حال اجرا...'})`;
+
+        if (latestRun.status === 'completed') {
+          const artifactsData = await ghApi(latestRun.artifacts_url, token);
+          const apkArtifact = (artifactsData.artifacts || []).find(a => !a.expired);
+          if (apkArtifact) {
+            return {
+              runUrl: latestRun.html_url,
+              artifactName: apkArtifact.name,
+              downloadPageUrl: `${latestRun.html_url}#artifacts`
+            };
+          }
+          return { runUrl: latestRun.html_url, noArtifact: true };
+        }
+      }
+      return { timeout: true };
+    }
+
+    runBtn.addEventListener('click', async () => {
+      const repoUrl = document.getElementById('repoUrl').value;
+      const token = document.getElementById('token').value.trim();
+      const parsed = parseRepo(repoUrl);
+
+      logBox.style.display = 'block';
+      if (!parsed) {
+        logBox.innerHTML = '❌ لطفاً یک لینک معتبر گیت‌هاب وارد کن (مثل: <code>https://github.com/user/repo</code>).';
+        return;
+      }
+      if (!token) {
+        logBox.innerHTML = '❌ برای اینکه ابزار بتونه Workflow را روی ریپازیتوری قرار بده و وضعیت بیلد و لینک APK را بخونه، GitHub Token لازم است.';
         return;
       }
 
-      const filePath = '.github/workflows/auto-apk.yml';
-      const apiUrl = `https://api.github.com/repos/${info.owner}/${info.repo}/contents/${filePath}`;
-
-      resultBox.innerHTML = '⏳ در حال ارسال فایل ساخت خودکار به سرور گیت‌هاب...';
+      runBtn.disabled = true;
+      logBox.innerHTML = `🔍 در حال بررسی ریپازیتوری <b>${parsed.owner}/${parsed.repo}</b>...`;
 
       try {
-        let sha;
-        const checkRes = await fetch(apiUrl, {
-          headers: { Authorization: `Bearer ${token}`, Accept: 'application/vnd.github+json' }
-        });
-        if (checkRes.ok) {
-          const existing = await checkRes.json();
-          sha = existing.sha;
+        const repoInfo = await ghApi(`https://api.github.com/repos/${parsed.owner}/${parsed.repo}`, token);
+        const defaultBranch = repoInfo.default_branch || 'main';
+        const safeAppName = parsed.repo.replace(/[^a-zA-Z0-9_-]/g, '') || 'AutoApp';
+
+        logBox.innerHTML += `<br>✅ ریپو پیدا شد (شاخه پیش‌فرض: <b>${defaultBranch}</b>). در حال ساخت پایپ‌لاین خودکار ساخت APK...`;
+
+        const workflowPath = '.github/workflows/auto-resilient-apk.yml';
+        await upsertFile(
+          parsed.owner,
+          parsed.repo,
+          token,
+          workflowPath,
+          buildResilientWorkflow(safeAppName),
+          'Add resilient auto APK builder workflow'
+        );
+
+        // تریگر کردن دستی workflow در صورت نیاز
+        try {
+          await ghApi(
+            `https://api.github.com/repos/${parsed.owner}/${parsed.repo}/actions/workflows/auto-resilient-apk.yml/dispatches`,
+            token,
+            {
+              method: 'POST',
+              headers: { 'Content-Type': 'application/json' },
+              body: JSON.stringify({ ref: defaultBranch })
+            }
+          );
+        } catch (_) {}
+
+        logBox.innerHTML += `<br>⚙️ بیلد روی سرور ابری گیت‌هاب شروع شد. منتظر تولید فایل APK می‌مانیم...`;
+
+        const res = await waitForApkArtifact(parsed.owner, parsed.repo, token);
+        if (res.downloadPageUrl) {
+          logBox.innerHTML += `
+            <br><br>🎉 <b>فایل APK ساخته شد!</b>
+            <br>نام بسته خروجی: <b>${res.artifactName}</b>
+            <br><a class="apk-btn" href="${res.downloadPageUrl}" target="_blank">📥 دریافت فایل APK از بخش Artifacts</a>
+          `;
+        } else if (res.noArtifact) {
+          logBox.innerHTML += `
+            <br><br>⚠️ بیلد به پایان رسید اما فایل APK خروجی پیدا نشد. لاگ کامل خطا را در صفحه زیر ببین:
+            <br><a href="${res.runUrl}" target="_blank">${res.runUrl}</a>
+          `;
+        } else {
+          logBox.innerHTML += `
+            <br><br>⏳ بیلد هنوز در حال اجراست؛ می‌توانید وضعیت و لینک دانلود را مستقیم از اینجا دنبال کنید:
+            <br><a href="${parsed.htmlUrl}/actions" target="_blank">${parsed.htmlUrl}/actions</a>
+          `;
         }
-
-        const contentBase64 = btoa(unescape(encodeURIComponent(sampleWorkflow)));
-        const putRes = await fetch(apiUrl, {
-          method: 'PUT',
-          headers: {
-            Authorization: `Bearer ${token}`,
-            Accept: 'application/vnd.github+json',
-            'Content-Type': 'application/json'
-          },
-          body: JSON.stringify({
-            message: 'Add automatic APK build workflow',
-            content: contentBase64,
-            ...(sha ? { sha } : {})
-          })
-        });
-
-        const data = await putRes.json();
-        if (!putRes.ok) throw new Error(data.message || 'خطا در ثبت Workflow');
-
-        resultBox.innerHTML = `
-          ✅ فایل بیلد خودکار روی <b>${info.owner}/${info.repo}</b> ثبت شد!<br>
-          از این لحظه هر بار کد بفرستی یا وارد بخش <a href="${info.htmlUrl}/actions" target="_blank">Actions</a> بشی، بیلد روی سرور گیت‌هاب اجرا می‌شه.
-        `;
       } catch (err) {
-        resultBox.innerHTML = `❌ خطا: ${err.message}`;
+        logBox.innerHTML += `<br>❌ خطا: ${err.message}`;
+      } finally {
+        runBtn.disabled = false;
       }
     });
   </script>
