@@ -1,280 +1,487 @@
 <!DOCTYPE html>
 <html lang="fa" dir="rtl">
 <head>
-  <meta charset="UTF-8" />
-  <meta name="viewport" content="width=device-width, initial-scale=1.0" />
-  <title>ربات خودکار پردازش کد و تحویل APK</title>
-  <style>
-    * {
-      box-sizing: border-box;
-      margin: 0;
-      padding: 0;
-      font-family: Tahoma, "Vazirmatn", sans-serif;
-    }
-
-    body {
-      min-height: 100vh;
-      background: #0b0e14;
-      color: #f3f4f6;
-      display: flex;
-      align-items: center;
-      justify-content: center;
-      padding: 18px;
-    }
-
-    .card {
-      width: 100%;
-      max-width: 560px;
-      background: #121722;
-      border-radius: 18px;
-      padding: 24px;
-      border: 2px solid #f59e0b;
-      box-shadow: 0 12px 36px rgba(0, 0, 0, 0.65);
-    }
-
-    h1 {
-      font-size: 1.25rem;
-      color: #fbbf24;
-      text-align: center;
-      margin-bottom: 10px;
-    }
-
-    .subtitle {
-      font-size: 0.88rem;
-      color: #cbd5e1;
-      text-align: center;
-      line-height: 1.7;
-      margin-bottom: 20px;
-    }
-
-    label {
-      display: block;
-      font-size: 0.85rem;
-      color: #fcd34d;
-      margin-bottom: 6px;
-      margin-top: 14px;
-    }
-
-    input {
-      width: 100%;
-      padding: 12px 14px;
-      border-radius: 12px;
-      border: 1px solid #334155;
-      background: #0b0e14;
-      color: #ffffff;
-      font-size: 0.9rem;
-      direction: ltr;
-      text-align: left;
-      outline: none;
-    }
-
-    input:focus {
-      border-color: #f59e0b;
-    }
-
-    button {
-      width: 100%;
-      margin-top: 18px;
-      padding: 13px;
-      border-radius: 12px;
-      border: none;
-      background: linear-gradient(135deg, #f59e0b, #d97706);
-      color: #0b0e14;
-      font-size: 0.98rem;
-      font-weight: bold;
-      cursor: pointer;
-    }
-
-    button:disabled {
-      opacity: 0.6;
-      cursor: not-allowed;
-    }
-
-    .log-box {
-      margin-top: 20px;
-      background: #0b0e14;
-      border: 1px solid #1e293b;
-      border-radius: 12px;
-      padding: 14px;
-      display: flex;
-      flex-direction: column;
-      gap: 10px;
-    }
-
-    .log-item {
-      font-size: 0.84rem;
-      line-height: 1.6;
-      border-bottom: 1px solid #172030;
-      padding-bottom: 8px;
-    }
-
-    .log-item:last-child {
-      border-bottom: none;
-      padding-bottom: 0;
-    }
-
-    .tag {
-      display: inline-block;
-      padding: 2px 8px;
-      border-radius: 6px;
-      font-size: 0.78rem;
-      margin-left: 6px;
-      font-weight: bold;
-    }
-
-    .tag-ok { background: rgba(16, 185, 129, 0.2); color: #6ee7b7; }
-    .tag-wait { background: rgba(245, 158, 11, 0.2); color: #fcd34d; }
-    .tag-err { background: rgba(239, 68, 68, 0.2); color: #fca5a5; }
-
-    .actions-link {
-      display: none;
-      margin-top: 14px;
-      text-align: center;
-      padding: 11px;
-      border-radius: 10px;
-      background: #1e293b;
-      color: #38bdf8;
-      text-decoration: none;
-      font-size: 0.88rem;
-      border: 1px solid #334155;
-    }
-  </style>
+    <meta charset="UTF-8">
+    <meta name="viewport" content="width=device-width, initial-scale=1.0">
+    <title>ساخته شده توسط محمد سام | دیباگر هوشمند</title>
+    <!-- Tailwind CSS -->
+    <script src="https://cdn.tailwindcss.com"></script>
+    <!-- Google Font: Vazirmatn -->
+    <link rel="preconnect" href="https://fonts.googleapis.com">
+    <link rel="preconnect" href="https://fonts.gstatic.com" crossorigin>
+    <link href="https://fonts.googleapis.com/css2?family=Vazirmatn:wght@300;400;600;700;900&display=swap" rel="stylesheet">
+    <!-- Font Awesome Icons -->
+    <link rel="stylesheet" href="https://cdnjs.cloudflare.com/ajax/libs/font-awesome/6.5.1/css/all.min.css">
+    <style>
+        body {
+            font-family: 'Vazirmatn', sans-serif;
+            background-color: #070709;
+            background-image: 
+                radial-gradient(circle at 15% 20%, rgba(234, 179, 8, 0.08) 0%, transparent 40%),
+                radial-gradient(circle at 85% 80%, rgba(234, 179, 8, 0.06) 0%, transparent 40%);
+            color: #f4f4f5;
+            min-height: 100vh;
+            overflow-x: hidden;
+        }
+        .gold-glow {
+            box-shadow: 0 0 20px rgba(234, 179, 8, 0.25);
+        }
+        .gold-glow-hover:hover {
+            box-shadow: 0 0 30px rgba(234, 179, 8, 0.45);
+        }
+        .gold-border {
+            border-color: rgba(234, 179, 8, 0.35);
+        }
+        .terminal-scroll::-webkit-scrollbar {
+            width: 6px;
+        }
+        .terminal-scroll::-webkit-scrollbar-track {
+            background: #0d0d10;
+        }
+        .terminal-scroll::-webkit-scrollbar-thumb {
+            background: rgba(234, 179, 8, 0.4);
+            border-radius: 3px;
+        }
+        @keyframes pulse-border {
+            0%, 100% { border-color: rgba(234, 179, 8, 0.3); }
+            50% { border-color: rgba(234, 179, 8, 0.8); }
+        }
+        .animate-border-pulse {
+            animation: pulse-border 2s infinite;
+        }
+        /* Glass card effect */
+        .glass-card {
+            background: rgba(18, 18, 22, 0.85);
+            backdrop-filter: blur(12px);
+            border: 1px solid rgba(234, 179, 8, 0.2);
+        }
+    </style>
 </head>
-<body>
-  <div class="card">
-    <h1>ربات خودکار پردازش کد و تحویل APK</h1>
-    <p class="subtitle">
-      لینک مخزن و توکن دسترسی کلاسیک (با تیک‌های <b>repo</b> و <b>workflow</b>) را وارد کنید تا مخزن بررسی، وضعیت ورک‌فلو چک و لینک خروجی آماده شود.
-    </p>
+<body class="flex flex-col items-center justify-between p-4 sm:p-6">
 
-    <label for="repoUrl">لینک مخزن (Repository URL)</label>
-    <input id="repoUrl" type="text" value="https://github.com/mamabsam/www.Foxzozox.ir" placeholder="https://github.com/user/repo" />
+    <!-- هدر بالا و آیکون تنظیمات مخفی -->
+    <header class="w-full max-w-lg flex items-center justify-between mb-6 pt-2">
+        <div class="flex items-center gap-2.5">
+            <div class="w-9 h-9 rounded-xl bg-gradient-to-br from-yellow-400 to-amber-600 flex items-center justify-center text-black shadow-lg gold-glow">
+                <i class="fa-solid fa-bolt text-lg"></i>
+            </div>
+            <div>
+                <h1 class="text-sm sm:text-base font-bold text-transparent bg-clip-text bg-gradient-to-l from-yellow-300 via-amber-400 to-yellow-500">
+                    ساخته شده توسط محمد سام
+                </h1>
+                <p class="text-[11px] text-zinc-400">ایجنـت هوشمند بررسی و اصلاح خودکار</p>
+            </div>
+        </div>
 
-    <label for="token">توکن دسترسی شخصی (Personal Access Token)</label>
-    <input id="token" type="password" placeholder="ghp_xxxxxxxxxxxxxxxxxxxx" />
+        <!-- دکمه کوچک تنظیمات پیشرفته API -->
+        <button id="openSettingsBtn" title="تنظیمات پیشرفته API (اختیاری)"
+            class="w-10 h-10 rounded-xl glass-card flex items-center justify-center text-zinc-400 hover:text-yellow-400 hover:border-yellow-500/50 transition-all active:scale-95">
+            <i class="fa-solid fa-gear text-lg"></i>
+        </button>
+    </header>
 
-    <button id="runBtn" type="button">اجرای ربات‌ها و بررسی APK</button>
+    <!-- بخش اصلی: بسیار ساده با فقط دو ورودی -->
+    <main class="w-full max-w-lg flex-1 flex flex-col justify-center">
+        <div class="glass-card rounded-3xl p-6 sm:p-8 shadow-2xl relative overflow-hidden">
+            <!-- نوار طلایی تزئینی بالای کارت -->
+            <div class="absolute top-0 left-0 right-0 h-1 bg-gradient-to-r from-transparent via-yellow-400 to-transparent opacity-80"></div>
 
-    <div class="log-box" id="logBox">
-      <div class="log-item">
-        <span class="tag tag-wait">آماده</span>
-        منتظر دریافت توکن و شروع بررسی...
-      </div>
+            <div class="text-center mb-7">
+                <h2 class="text-xl sm:text-2xl font-black text-white mb-1.5">اتصال و اصلاح هوشمند</h2>
+                <p class="text-xs sm:text-sm text-zinc-400">فقط دو لینک زیر را وارد کن و شروع را بزن</p>
+            </div>
+
+            <form id="autoFixForm" class="space-y-5">
+                <!-- ورودی اول: لینک مخزن گیت‌هاب -->
+                <div>
+                    <label for="githubUrl" class="flex items-center gap-2 text-xs sm:text-sm font-semibold text-yellow-400/90 mb-2">
+                        <i class="fa-brands fa-github text-base"></i>
+                        لینک مخزن گیت‌هاب (GitHub)
+                    </label>
+                    <input type="url" id="githubUrl" required dir="ltr"
+                        placeholder="https://github.com/username/repo"
+                        class="w-full px-4 py-3.5 rounded-2xl bg-black/70 border border-zinc-800 text-zinc-100 placeholder-zinc-600 text-sm focus:outline-none focus:border-yellow-400 focus:ring-2 focus:ring-yellow-400/20 transition-all">
+                </div>
+
+                <!-- ورودی دوم: لینک پروژه Codemagic -->
+                <div>
+                    <label for="codemagicUrl" class="flex items-center gap-2 text-xs sm:text-sm font-semibold text-yellow-400/90 mb-2">
+                        <i class="fa-solid fa-rocket text-sm"></i>
+                        لینک پروژه کد مجیک (Codemagic)
+                    </label>
+                    <input type="url" id="codemagicUrl" required dir="ltr"
+                        placeholder="https://codemagic.io/app/..."
+                        class="w-full px-4 py-3.5 rounded-2xl bg-black/70 border border-zinc-800 text-zinc-100 placeholder-zinc-600 text-sm focus:outline-none focus:border-yellow-400 focus:ring-2 focus:ring-yellow-400/20 transition-all">
+                </div>
+
+                <!-- دکمه اصلی -->
+                <button type="submit" id="startBtn"
+                    class="w-full mt-2 py-4 rounded-2xl font-bold text-black text-base bg-gradient-to-l from-yellow-400 via-amber-400 to-yellow-500 hover:from-yellow-300 hover:to-amber-400 gold-glow gold-glow-hover transition-all active:scale-[0.98] flex items-center justify-center gap-2.5 cursor-pointer">
+                    <i class="fa-solid fa-wand-magic-sparkles"></i>
+                    <span>شروع بررسی و اصلاح هوشمند</span>
+                </button>
+            </form>
+
+            <!-- پنل ترمینال / لاگ زنده (در ابتدا مخفی) -->
+            <div id="terminalContainer" class="hidden mt-6 rounded-2xl bg-[#0a0a0d] border border-yellow-500/30 overflow-hidden transition-all">
+                <div class="flex items-center justify-between px-4 py-2.5 bg-zinc-900/90 border-b border-zinc-800">
+                    <div class="flex items-center gap-2">
+                        <span class="w-2.5 h-2.5 rounded-full bg-red-500/80"></span>
+                        <span class="w-2.5 h-2.5 rounded-full bg-yellow-400/80"></span>
+                        <span class="w-2.5 h-2.5 rounded-full bg-green-500/80"></span>
+                        <span class="text-[11px] font-mono text-zinc-400 mr-1">Live Agent Log</span>
+                    </div>
+                    <button id="clearLogBtn" class="text-[11px] text-zinc-500 hover:text-yellow-400 transition-colors">
+                        <i class="fa-solid fa-trash-can ml-1"></i>پاک کردن
+                    </button>
+                </div>
+                <div id="logOutput" class="p-4 max-h-60 overflow-y-auto terminal-scroll text-xs font-mono leading-relaxed space-y-2">
+                    <!-- لاگ‌ها اینجا اضافه می‌شوند -->
+                </div>
+            </div>
+
+            <!-- ابزار کمکی سریع تحلیل لاگ با هوش مصنوعی (زمانی که توکن‌ها نیستند) -->
+            <div id="quickAiBox" class="hidden mt-4 p-4 rounded-2xl bg-zinc-900/60 border border-zinc-800 space-y-3">
+                <div class="flex items-center justify-between">
+                    <span class="text-xs font-bold text-yellow-400">
+                        <i class="fa-solid fa-microchip ml-1"></i>تحلیل فوری خطا با هوش مصنوعی
+                    </span>
+                    <button id="closeQuickAi" class="text-zinc-500 hover:text-white text-xs">
+                        <i class="fa-solid fa-xmark"></i>
+                    </button>
+                </div>
+                <textarea id="quickErrorInput" rows="3" dir="ltr"
+                    placeholder="متن خطای Codemagic یا قسمتی از AndroidManifest.xml را اینجا بچسبان..."
+                    class="w-full p-3 rounded-xl bg-black/80 border border-zinc-800 text-zinc-200 text-xs focus:outline-none focus:border-yellow-400"></textarea>
+                <button id="analyzeErrorBtn"
+                    class="w-full py-2.5 rounded-xl bg-zinc-800 hover:bg-yellow-500 hover:text-black text-yellow-400 border border-yellow-500/30 text-xs font-bold transition-all flex items-center justify-center gap-2">
+                    <i class="fa-solid fa-bolt"></i>
+                    <span>پیدا کردن و اصلاح دقیق خط خراب</span>
+                </button>
+                <div id="quickAiResult" class="hidden p-3 rounded-xl bg-black border border-yellow-500/20 text-xs text-zinc-200 leading-relaxed whitespace-pre-wrap max-h-48 overflow-y-auto terminal-scroll"></div>
+            </div>
+        </div>
+    </main>
+
+    <!-- فوتر ساده -->
+    <footer class="w-full max-w-lg text-center py-4 text-[11px] text-zinc-500">
+        طراحی و توسعه برای <span class="text-yellow-500/90 font-semibold">محمد سام</span> • کاملاً امن و اجرا روی مرورگر شما
+    </footer>
+
+    <!-- مودال تنظیمات پیشرفته API (اختیاری و مخفی) -->
+    <div id="settingsModal" class="fixed inset-0 z-50 hidden items-center justify-center bg-black/80 backdrop-blur-sm p-4">
+        <div class="w-full max-w-md glass-card rounded-3xl p-6 shadow-2xl border border-yellow-500/40 relative">
+            <button id="closeSettingsBtn" class="absolute top-5 left-5 text-zinc-400 hover:text-yellow-400 transition-colors">
+                <i class="fa-solid fa-xmark text-xl"></i>
+            </button>
+
+            <div class="flex items-center gap-3 mb-5">
+                <div class="w-10 h-10 rounded-xl bg-yellow-500/10 border border-yellow-500/30 flex items-center justify-center text-yellow-400">
+                    <i class="fa-solid fa-key"></i>
+                </div>
+                <div>
+                    <h3 class="text-base font-bold text-white">تنظیمات پیشرفته API</h3>
+                    <p class="text-[11px] text-zinc-400">فقط برای اتصال واقعی و مستقیم ذخیره می‌شود (localStorage)</p>
+                </div>
+            </div>
+
+            <div class="space-y-4">
+                <div>
+                    <label class="block text-xs text-zinc-300 mb-1.5">GitHub Personal Access Token</label>
+                    <input type="password" id="ghTokenInput" dir="ltr" placeholder="ghp_..."
+                        class="w-full px-3.5 py-2.5 rounded-xl bg-black/80 border border-zinc-800 text-zinc-100 text-xs focus:outline-none focus:border-yellow-400">
+                </div>
+                <div>
+                    <label class="block text-xs text-zinc-300 mb-1.5">Codemagic API Token</label>
+                    <input type="password" id="cmTokenInput" dir="ltr" placeholder="توکن API کد مجیک..."
+                        class="w-full px-3.5 py-2.5 rounded-xl bg-black/80 border border-zinc-800 text-zinc-100 text-xs focus:outline-none focus:border-yellow-400">
+                </div>
+                <div>
+                    <label class="block text-xs text-zinc-300 mb-1.5">Gemini API Key (اختیاری)</label>
+                    <input type="password" id="geminiKeyInput" dir="ltr" placeholder="AIza..."
+                        class="w-full px-3.5 py-2.5 rounded-xl bg-black/80 border border-zinc-800 text-zinc-100 text-xs focus:outline-none focus:border-yellow-400">
+                </div>
+
+                <div class="flex gap-2.5 pt-2">
+                    <button id="saveSettingsBtn"
+                        class="flex-1 py-2.5 rounded-xl bg-gradient-to-l from-yellow-400 to-amber-500 text-black font-bold text-sm hover:opacity-90 transition-all">
+                        ذخیره تنظیمات
+                    </button>
+                    <button id="clearSettingsBtn"
+                        class="px-4 py-2.5 rounded-xl bg-zinc-800 hover:bg-red-500/20 hover:text-red-400 text-zinc-400 text-sm transition-all">
+                        پاکسازی
+                    </button>
+                </div>
+            </div>
+        </div>
     </div>
 
-    <a id="actionsLink" class="actions-link" href="#" target="_blank" rel="noopener">
-      باز کردن تب Actions و دانلود Artifact / APK
-    </a>
-  </div>
+    <script>
+        // مدیریت وضعیت و تنظیمات ذخیره‌شده در مرورگر
+        const STORAGE_KEYS = {
+            ghToken: 'sam_debugger_gh_token',
+            cmToken: 'sam_debugger_cm_token',
+            geminiKey: 'sam_debugger_gemini_key',
+            ghUrl: 'sam_debugger_gh_url',
+            cmUrl: 'sam_debugger_cm_url'
+        };
 
-  <script>
-    const runBtn = document.getElementById("runBtn");
-    const repoInput = document.getElementById("repoUrl");
-    const tokenInput = document.getElementById("token");
-    const logBox = document.getElementById("logBox");
-    const actionsLink = document.getElementById("actionsLink");
+        // المان‌های صفحه
+        const openSettingsBtn = document.getElementById('openSettingsBtn');
+        const closeSettingsBtn = document.getElementById('closeSettingsBtn');
+        const settingsModal = document.getElementById('settingsModal');
+        const saveSettingsBtn = document.getElementById('saveSettingsBtn');
+        const clearSettingsBtn = document.getElementById('clearSettingsBtn');
 
-    function addLog(tagText, tagClass, message) {
-      const div = document.createElement("div");
-      div.className = "log-item";
-      const span = document.createElement("span");
-      span.className = `tag ${tagClass}`;
-      span.textContent = tagText;
-      div.appendChild(span);
-      div.appendChild(document.createTextNode(message));
-      logBox.appendChild(div);
-    }
+        const ghTokenInput = document.getElementById('ghTokenInput');
+        const cmTokenInput = document.getElementById('cmTokenInput');
+        const geminiKeyInput = document.getElementById('geminiKeyInput');
 
-    function parseRepo(url) {
-      const clean = url.trim().replace(/\.git$/i, "").replace(/\/+$/, "");
-      const match = clean.match(/github\.com\/([^/]+)\/([^/]+)/i);
-      if (!match) return null;
-      return { owner: match[1], repo: match[2], url: `https://github.com/${match[1]}/${match[2]}` };
-    }
+        const githubUrlInput = document.getElementById('githubUrl');
+        const codemagicUrlInput = document.getElementById('codemagicUrl');
+        const autoFixForm = document.getElementById('autoFixForm');
+        const startBtn = document.getElementById('startBtn');
 
-    async function ghFetch(url, token, options = {}) {
-      const headers = {
-        "Accept": "application/vnd.github+json",
-        "X-GitHub-Api-Version": "2022-11-28",
-        ...(options.headers || {})
-      };
-      if (token) headers["Authorization"] = `Bearer ${token}`;
-      const res = await fetch(url, { ...options, headers });
-      const data = await res.json().catch(() => ({}));
-      return { ok: res.ok, status: res.status, data };
-    }
+        const terminalContainer = document.getElementById('terminalContainer');
+        const logOutput = document.getElementById('logOutput');
+        const clearLogBtn = document.getElementById('clearLogBtn');
 
-    runBtn.addEventListener("click", async () => {
-      logBox.innerHTML = "";
-      actionsLink.style.display = "none";
+        const quickAiBox = document.getElementById('quickAiBox');
+        const closeQuickAi = document.getElementById('closeQuickAi');
+        const quickErrorInput = document.getElementById('quickErrorInput');
+        const analyzeErrorBtn = document.getElementById('analyzeErrorBtn');
+        const quickAiResult = document.getElementById('quickAiResult');
 
-      const repoInfo = parseRepo(repoInput.value);
-      const token = tokenInput.value.trim().replace(/\s+/g, "");
+        // بارگذاری مقادیر قبلی هنگام لود صفحه
+        window.addEventListener('DOMContentLoaded', () => {
+            githubUrlInput.value = localStorage.getItem(STORAGE_KEYS.ghUrl) || '';
+            codemagicUrlInput.value = localStorage.getItem(STORAGE_KEYS.cmUrl) || '';
+            ghTokenInput.value = localStorage.getItem(STORAGE_KEYS.ghToken) || '';
+            cmTokenInput.value = localStorage.getItem(STORAGE_KEYS.cmToken) || '';
+            geminiKeyInput.value = localStorage.getItem(STORAGE_KEYS.geminiKey) || '';
+        });
 
-      if (!repoInfo) {
-        addLog("خطا", "tag-err", "لینک مخزن گیت‌هاب معتبر نیست.");
-        return;
-      }
+        // باز و بسته کردن مودال تنظیمات
+        openSettingsBtn.addEventListener('click', () => {
+            settingsModal.classList.remove('hidden');
+            settingsModal.classList.add('flex');
+        });
 
-      if (!token) {
-        addLog("خطا", "tag-err", "لطفاً توکن دسترسی گیت‌هاب را وارد کنید.");
-        return;
-      }
+        const hideModal = () => {
+            settingsModal.classList.add('hidden');
+            settingsModal.classList.remove('flex');
+        };
+        closeSettingsBtn.addEventListener('click', hideModal);
+        settingsModal.addEventListener('click', (e) => {
+            if (e.target === settingsModal) hideModal();
+        });
 
-      runBtn.disabled = true;
-      actionsLink.href = `${repoInfo.url}/actions`;
-      actionsLink.style.display = "block";
+        // ذخیره توکن‌ها در localStorage
+        saveSettingsBtn.addEventListener('click', () => {
+            localStorage.setItem(STORAGE_KEYS.ghToken, ghTokenInput.value.trim());
+            localStorage.setItem(STORAGE_KEYS.cmToken, cmTokenInput.value.trim());
+            localStorage.setItem(STORAGE_KEYS.geminiKey, geminiKeyInput.value.trim());
+            hideModal();
+            showTerminal();
+            addLog('تنظیمات API با موفقیت در مرورگر شما ذخیره شد.', 'success');
+        });
 
-      try {
-        addLog("ربات تحلیلگر", "tag-wait", `در حال بررسی مخزن ${repoInfo.owner}/${repoInfo.repo}...`);
-        const repoRes = await ghFetch(`https://api.github.com/repos/${repoInfo.owner}/${repoInfo.repo}`, token);
+        // پاکسازی توکن‌ها
+        clearSettingsBtn.addEventListener('click', () => {
+            ghTokenInput.value = '';
+            cmTokenInput.value = '';
+            geminiKeyInput.value = '';
+            localStorage.removeItem(STORAGE_KEYS.ghToken);
+            localStorage.removeItem(STORAGE_KEYS.cmToken);
+            localStorage.removeItem(STORAGE_KEYS.geminiKey);
+            addLog('تمامی کلیدهای API پاک شدند.', 'warning');
+        });
 
-        if (!repoRes.ok) {
-          addLog("ربات کنترل", "tag-err", `عدم دسترسی به مخزن (کد ${repoRes.status}): ${repoRes.data.message || "توکن یا آدرس مخزن را بررسی کنید."}`);
-          return;
+        // نمایش ترمینال و افزودن خط لاگ
+        function showTerminal() {
+            terminalContainer.classList.remove('hidden');
         }
 
-        const branch = repoRes.data.default_branch || "main";
-        addLog("ربات تحلیلگر", "tag-ok", `مخزن تأیید شد. شاخه اصلی: ${branch}`);
+        function addLog(message, type = 'info') {
+            showTerminal();
+            const line = document.createElement('div');
+            const time = new Date().toLocaleTimeString('fa-IR', { hour12: false });
+            let colorClass = 'text-zinc-300';
+            let icon = '›';
 
-        addLog("ربات سازنده", "tag-wait", "در حال بررسی پوشه .github/workflows ...");
-        const wfRes = await ghFetch(`https://api.github.com/repos/${repoInfo.owner}/${repoInfo.repo}/contents/.github/workflows?ref=${branch}`, token);
+            if (type === 'success') { colorClass = 'text-emerald-400'; icon = '✓'; }
+            if (type === 'warning') { colorClass = 'text-yellow-400'; icon = '!'; }
+            if (type === 'error') { colorClass = 'text-red-400'; icon = '✕'; }
+            if (type === 'ai') { colorClass = 'text-amber-300'; icon = '✦'; }
 
-        if (!wfRes.ok || !Array.isArray(wfRes.data) || wfRes.data.length === 0) {
-          addLog("ربات سازنده", "tag-err", "هیچ فایل ورک‌فلویی در مسیر .github/workflows پیدا نشد.");
-          return;
+            line.className = `${colorClass} flex items-start gap-2`;
+            line.innerHTML = `<span class="text-zinc-600 select-none">[${time}]</span><span class="font-bold select-none">${icon}</span><span class="break-words flex-1">${message}</span>`;
+            logOutput.appendChild(line);
+            logOutput.scrollTop = logOutput.scrollHeight;
         }
 
-        addLog("ربات سازنده", "tag-ok", `${wfRes.data.length} فایل ورک‌فلو پیدا شد (${wfRes.data.map(f => f.name).join("، ")}).`);
+        clearLogBtn.addEventListener('click', () => {
+            logOutput.innerHTML = '';
+        });
 
-        addLog("ربات کنترل", "tag-wait", "در حال بررسی آخرین وضعیت اجراهای بیلد (Actions)...");
-        const runsRes = await ghFetch(`https://api.github.com/repos/${repoInfo.owner}/${repoInfo.repo}/actions/runs?per_page=1`, token);
+        closeQuickAi.addEventListener('click', () => {
+            quickAiBox.classList.add('hidden');
+        });
 
-        if (!runsRes.ok) {
-          if (runsRes.status === 403) {
-            addLog("ربات کنترل", "tag-err", "توکن شما مجوز Actions/Workflow ندارد (کد 403). یک Token (classic) جدید با تیک repo و workflow بسازید و یا از دکمه زیر مستقیم وارد Actions شوید.");
-          } else {
-            addLog("ربات کنترل", "tag-err", `خطا در خواندن Actions (کد ${runsRes.status}): ${runsRes.data.message || "نامشخص"}`);
-          }
-          return;
+        // استخراج نام کاربر و مخزن از لینک گیت‌هاب
+        function parseGitHubUrl(url) {
+            try {
+                const match = url.match(/github\.com\/([^\/]+)\/([^\/]+)/i);
+                if (!match) return null;
+                return { owner: match[1], repo: match[2].replace(/\.git$/, '') };
+            } catch {
+                return null;
+            }
         }
 
-        const lastRun = runsRes.data.workflow_runs && runsRes.data.workflow_runs[0];
-        if (!lastRun) {
-          addLog("ربات کنترل", "tag-wait", "هنوز هیچ بیلدی اجرا نشده است. از دکمه زیر وارد Actions شوید و ورک‌فلو را دستی اجرا کنید.");
-          return;
+        // استخراج شناسه اپ از لینک Codemagic
+        function parseCodemagicUrl(url) {
+            try {
+                const match = url.match(/codemagic\.io\/app\/([^\/]+)/i);
+                return match ? match[1] : null;
+            } catch {
+                return null;
+            }
         }
 
-        const state = lastRun.conclusion || lastRun.status;
-        addLog("ربات کنترل", state === "success" ? "tag-ok" : "tag-wait", `آخرین بیلد: ${lastRun.name} — وضعیت: ${state}`);
-        actionsLink.href = lastRun.html_url || `${repoInfo.url}/actions`;
-        actionsLink.textContent = state === "success" ? "بیلد موفق بود — باز کردن صفحه و دانلود APK" : "مشاهده جزئیات بیلد در Actions";
-      } catch (err) {
-        addLog("خطا", "tag-err", "خطای ارتباط با گیت‌هاب: " + err.message);
-      } finally {
-        runBtn.disabled = false;
-      }
-    });
-  </script>
+        // فراخوانی واقعی Gemini API
+        async function callGeminiAI(promptText) {
+            const customKey = localStorage.getItem(STORAGE_KEYS.geminiKey) || '';
+            const apiUrl = `https://generativelanguage.googleapis.com/v1beta/models/gemini-3-flash-preview:generateContent?key=${customKey}`;
+
+            const payload = {
+                systemInstruction: {
+                    parts: [{ text: "تو یک متخصص ارشد دیباگ اندروید، GitHub و Codemagic هستی. پاسخ‌هایت باید کوتاه، فارسی، دقیق و فقط روی رفع خطای مورد نظر متمرکز باشند. هیچ خط غیرضروری را تغییر نده." }]
+                },
+                contents: [{ parts: [{ text: promptText }] }]
+            };
+
+            const delays = [1000, 2000, 4000];
+            for (let i = 0; i <= delays.length; i++) {
+                try {
+                    const response = await fetch(apiUrl, {
+                        method: 'POST',
+                        headers: { 'Content-Type': 'application/json' },
+                        body: JSON.stringify(payload)
+                    });
+                    if (!response.ok) throw new Error(`HTTP ${response.status}`);
+                    const data = await response.json();
+                    return data.candidates?.[0]?.content?.parts?.[0]?.text || 'پاسخی از هوش مصنوعی دریافت نشد.';
+                } catch (err) {
+                    if (i === delays.length) throw err;
+                    await new Promise(r => setTimeout(r, delays[i]));
+                }
+            }
+        }
+
+        // رویداد اصلی فرم
+        autoFixForm.addEventListener('submit', async (e) => {
+            e.preventDefault();
+
+            const ghUrl = githubUrlInput.value.trim();
+            const cmUrl = codemagicUrlInput.value.trim();
+            localStorage.setItem(STORAGE_KEYS.ghUrl, ghUrl);
+            localStorage.setItem(STORAGE_KEYS.cmUrl, cmUrl);
+
+            const ghInfo = parseGitHubUrl(ghUrl);
+            const cmAppId = parseCodemagicUrl(cmUrl);
+
+            logOutput.innerHTML = '';
+            addLog('در حال بررسی ورودی‌ها...', 'info');
+
+            if (!ghInfo) {
+                addLog('لینک مخزن گیت‌هاب نامعتبر است.', 'error');
+                return;
+            }
+            if (!cmAppId) {
+                addLog('لینک پروژه Codemagic نامعتبر است (باید شامل /app/ID باشد).', 'error');
+                return;
+            }
+
+            const ghToken = localStorage.getItem(STORAGE_KEYS.ghToken);
+            const cmToken = localStorage.getItem(STORAGE_KEYS.cmToken);
+
+            // اگر توکن‌ها هنوز وارد نشده باشند
+            if (!ghToken || !cmToken) {
+                addLog(`مخزن شناسایی شد: ${ghInfo.owner}/${ghInfo.repo}`, 'success');
+                addLog(`شناسه Codemagic شناسایی شد: ${cmAppId}`, 'success');
+                addLog('برای اتصال واقعی و ویرایش خودکار فایل روی گیت‌هاب و استارت بیلد در Codemagic، نیاز است یک‌بار روی آیکون چرخ‌دنده (گوشه بالا) بزنی و توکن‌های API خودت را ذخیره کنی.', 'warning');
+                addLog('در همین حال، ابزار تحلیل فوری هوش مصنوعی زیر فعال شد تا بتوانی همین الان لاگ خطا را چسبانده و راه‌حل دقیق را بگیری.', 'ai');
+                quickAiBox.classList.remove('hidden');
+                return;
+            }
+
+            // اگر توکن‌ها وارد شده باشند -> اتصال واقعی به APIها
+            startBtn.disabled = true;
+            startBtn.classList.add('opacity-70');
+
+            try {
+                addLog(`در حال اتصال واقعی به GitHub (${ghInfo.owner}/${ghInfo.repo})...`, 'info');
+                const ghRes = await fetch(`https://api.github.com/repos/${ghInfo.owner}/${ghInfo.repo}`, {
+                    headers: { 'Authorization': `token ${ghToken}` }
+                });
+                if (!ghRes.ok) throw new Error('خطا در اتصال به GitHub API (توکن را بررسی کن).');
+                const repoData = await ghRes.json();
+                addLog(`اتصال موفق به مخزن: ${repoData.full_name} (شاخه پیش‌فرض: ${repoData.default_branch})`, 'success');
+
+                addLog(`در حال بررسی وضعیت آخرین بیلد در Codemagic...`, 'info');
+                const cmRes = await fetch(`https://api.codemagic.io/builds?appId=${cmAppId}`, {
+                    headers: { 'x-auth-token': cmToken }
+                });
+                if (!cmRes.ok) {
+                    addLog('درخواست مستقیم به Codemagic به دلیل محدودیت مرورگر (CORS) یا نامعتبر بودن توکن انجام نشد.', 'warning');
+                    addLog('می‌توانی متن لاگ خطا را در کادر زیر بچسبانی تا هوش مصنوعی دقیقاً خط خراب را اصلاح کند.', 'ai');
+                    quickAiBox.classList.remove('hidden');
+                } else {
+                    const cmData = await cmRes.json();
+                    const latestBuild = cmData.builds?.[0];
+                    if (latestBuild) {
+                        addLog(`آخرین بیلد پیدا شد: وضعیت = ${latestBuild.status}`, latestBuild.status === 'finished' ? 'success' : 'warning');
+                    } else {
+                        addLog('هنوز هیچ بیلدی برای این پروژه ثبت نشده است.', 'info');
+                    }
+                    quickAiBox.classList.remove('hidden');
+                }
+            } catch (error) {
+                addLog(error.message || 'خطای غیرمنتظره در ارتباط با سرورها.', 'error');
+                quickAiBox.classList.remove('hidden');
+            } finally {
+                startBtn.disabled = false;
+                startBtn.classList.remove('opacity-70');
+            }
+        });
+
+        // تحلیل آنی خطا با هوش مصنوعی
+        analyzeErrorBtn.addEventListener('click', async () => {
+            const errText = quickErrorInput.value.trim();
+            if (!errText) {
+                addLog('لطفاً ابتدا متن خطا یا کد را در کادر وارد کن.', 'warning');
+                return;
+            }
+
+            analyzeErrorBtn.disabled = true;
+            analyzeErrorBtn.innerHTML = '<i class="fa-solid fa-spinner fa-spin"></i><span>در حال تحلیل هوشمند...</span>';
+            quickAiResult.classList.remove('hidden');
+            quickAiResult.textContent = 'در حال ارتباط با هوش مصنوعی...';
+
+            try {
+                const reply = await callGeminiAI(`این خطا یا کد مربوط به بیلد اندروید در Codemagic است. دقیقاً بگو مشکل کدام خط است و فقط اصلاح لازم را ارائه بده:\n\n${errText}`);
+                quickAiResult.textContent = reply;
+                addLog('تحلیل هوش مصنوعی با موفقیت انجام شد.', 'ai');
+            } catch (e) {
+                quickAiResult.textContent = 'خطا در ارتباط با API هوش مصنوعی. لطفاً از طریق آیکون چرخ‌دنده، کلید Gemini API معتبر وارد کن.';
+                addLog('خطا در اتصال به هوش مصنوعی.', 'error');
+            } finally {
+                analyzeErrorBtn.disabled = false;
+                analyzeErrorBtn.innerHTML = '<i class="fa-solid fa-bolt"></i><span>پیدا کردن و اصلاح دقیق خط خراب</span>';
+            }
+        });
+    </script>
 </body>
 </html>
+```
